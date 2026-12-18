@@ -1,14 +1,14 @@
 # install.packages("tidyverse")
 library(tidyverse)
 
-# 10.2 Example: 
+# 10.2 Example:[ let us say N=50 ]
 a_1 <- 30                     # exposed and sick
 b_1 <- 50-30                  # exposed and healthy or not sick
 c_1 <- 6                      # unexposed and sick
 d_1 <- 50-6                   # unexposed and healthy or not sick
 
-risk_exposed_1 <- a_1/(a_1+b_1)     # exposed group risk
-risk_unexposed_1 <- c_1/(c_1+d_1)   # unexposed group risk
+risk_exposed_1 <- a_1/(a_1+b_1)     # exposed group risk (basic formula a/(a+b))
+risk_unexposed_1 <- c_1/(c_1+d_1)   # unexposed group risk (basic formula (c/(c+d))
 
 risk_ratio_RR_1 <- risk_exposed_1/risk_unexposed_1
 risk_difference_RD_1 <- risk_exposed_1 - risk_unexposed_1
@@ -64,17 +64,46 @@ riskratio(matrix_table)
 oddsratio(matrix_table)
 
 # ---------------------------- Exercise 10 ----------------------------
-# 1. A cohort: 80 children drank untreated water, 20 became ill; 120 drank treated water, 6 became ill. Compute the risks, RR, OR and an approximate 95% CI for the RR. 
+# 1. A cohort: 80 children drank untreated water, 20 became ill; 120 drank treated water, 6 became ill. 
+# Compute the risks, RR, OR and an approximate 95% CI for the RR. 
+exp_ill_children <- 20
+exp_healthy_children <- 80-20
 
+unexp_ill_children <- 6
+unexp_healthy_children <- 120-6
 
-# 2. Make the table as a matrix and run chisq.test() . Check $expected . Page 46 of 161 R for Public Health, Epidemiology, Environment and GIS: From Absolute Beginner to Advanced 
+exposed_risk <- exp_ill_children/(exp_ill_children+exp_healthy_children)
+exposed_risk
 
+unexposed_risk <- unexp_ill_children/(unexp_ill_children+unexp_healthy_children)
+unexposed_risk
 
+risk_rati_RR <- exposed_risk/unexposed_risk
+risk_rati_RR
+
+odds_ratio_OR <- (exp_ill_children*unexp_healthy_children)/(exp_healthy_children*unexp_ill_children)
+odds_ratio_OR
+# 2. Make the table as a matrix and run chisq.test() . Check $expected.
+matrix_table_2 <- matrix(
+  c(20, 60, 6, 114),
+  nrow = 2,
+  byrow = TRUE,
+  dimnames = list(
+    water = c("Untreated [exposed]", "Treated [unexposed]"),
+    outcome = c("Ill", "Healthy")
+  )
+)
+
+matrix_table_2
 # 3. A case-control study: 30 cases (24 exposed), 90 controls (36 exposed). Compute the OR. 
+case_exposed_1 <- 24   
+case_unexposed_1 <- 30-24
 
+control_exposed <- 36
+control_unexposed <- 90-36
 
-
-
+case_control_OR <- (case_exposed_1*control_unexposed)/(case_unexposed_1*control_exposed)
+case_control_OR
 
 
 

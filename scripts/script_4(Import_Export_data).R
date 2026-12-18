@@ -1,5 +1,5 @@
 # 4.1 installing and loading required packages
-install.packages(c("tidyverse", "writexl"))             # once
+install.packages(c("tidyverse", "readxl","haven","writexl"))             # once
 library(tidyverse)
 library(readxl)
 library(haven)
